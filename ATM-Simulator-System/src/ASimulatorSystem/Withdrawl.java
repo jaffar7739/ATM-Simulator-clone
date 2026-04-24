@@ -16,10 +16,10 @@ public class Withdrawl extends JFrame implements ActionListener{
     Withdrawl(String pin){
         this.pin = pin;
         ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("ASimulatorSystem/icons/atm.jpg"));
-        Image i2 = i1.getImage().getScaledInstance(1000, 1180, Image.SCALE_DEFAULT);
+        Image i2 = i1.getImage().getScaledInstance(760, 700, Image.SCALE_DEFAULT);;
         ImageIcon i3 = new ImageIcon(i2);
         JLabel l3 = new JLabel(i3);
-        l3.setBounds(0, 0, 960, 1080);
+        l3.setBounds(0, 0, 760, 700);
         add(l3);
         
         l1 = new JLabel("MAXIMUM WITHDRAWAL IS RS.10,000");
@@ -56,8 +56,8 @@ public class Withdrawl extends JFrame implements ActionListener{
         b1.addActionListener(this);
         b2.addActionListener(this);
         
-        setSize(960,1080);
-        setLocation(500,0);
+        setSize(760,700);
+        setLocation(300,50);
         setUndecorated(true);
         setVisible(true);
     }

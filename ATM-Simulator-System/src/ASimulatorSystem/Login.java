@@ -10,6 +10,7 @@ public class Login extends JFrame implements ActionListener{
     JTextField tf1;
     JPasswordField pf2;
     JButton b1,b2,b3;
+    int loginAttempts = 0;
   
     Login(){
         setTitle("AUTOMATED TELLER MACHINE");
@@ -88,15 +89,29 @@ public class Login extends JFrame implements ActionListener{
             if(ae.getSource()==b1){
                 Conn c1 = new Conn();
                 String cardno  = tf1.getText();
-                String pin  = pf2.getText();
+                String pin = new String(pf2.getPassword());
                 String q  = "select * from login where cardno = '"+cardno+"' and pin = '"+pin+"'";
 
                 ResultSet rs = c1.s.executeQuery(q);
                 if(rs.next()){
+                    loginAttempts = 0;
                     setVisible(false);
                     new Transactions(pin).setVisible(true);
                 }else{
-                    JOptionPane.showMessageDialog(null, "Incorrect Card Number or PIN");
+                    loginAttempts++;
+                    int remaining = 3 - loginAttempts;
+                    if(loginAttempts >= 3){
+                        b1.setEnabled(false);
+                        tf1.setEnabled(false);
+                        pf2.setEnabled(false);
+                        JOptionPane.showMessageDialog(null,
+                                "Too many failed attempts!\nYour card is blocked for this session.",
+                                "Card Blocked", JOptionPane.ERROR_MESSAGE);
+                    }else{
+                        JOptionPane.showMessageDialog(null,
+                                "Incorrect Card Number or PIN.\n" + remaining + " attempt(s) remaining.",
+                                "Login Failed", JOptionPane.WARNING_MESSAGE);
+                    }
                 }
             }else if(ae.getSource()==b2){
                 tf1.setText("");

@@ -15,7 +15,7 @@ public class Pin extends JFrame implements ActionListener{
     Pin(String pin){
         this.pin = pin;
         ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("ASimulatorSystem/icons/atm.jpg"));
-        Image i2 = i1.getImage().getScaledInstance(1000, 1180, Image.SCALE_DEFAULT);
+        Image i2 = i1.getImage().getScaledInstance(760, 780, Image.SCALE_DEFAULT);
         ImageIcon i3 = new ImageIcon(i2);
         JLabel l4 = new JLabel(i3);
         l4.setBounds(0, 0, 960, 1080);
@@ -68,8 +68,8 @@ public class Pin extends JFrame implements ActionListener{
         b2.setBounds(390,633,150,35);
         l4.add(b2);
         
-        setSize(960,1080);
-        setLocation(500,0);
+        setSize(760,700);
+        setLocation(300,50);
         setUndecorated(true);
         setVisible(true);
     
